@@ -55,7 +55,7 @@ def main():
     try:
         exercise, level = parse_request(title)
     except ValueError as e:
-        reply_and_close(f"Nem tudtam feldolgozni a kérést: {e}")
+        reply_and_close(f"I could not process the request: {e}")
         return 0
 
     history = previous_hint_requests(repo, token, number)
@@ -66,11 +66,11 @@ def main():
 
     path = os.path.join(hints_dir, f"{exercise}.md")
     if not os.path.exists(path):
-        reply_and_close(f"Nincs tipp a(z) {exercise} gyakorlathoz. Jelezd az oktatónak.")
+        reply_and_close(f"There is no hint for exercise {exercise}. Please inform the instructor.")
         return 1
     hints = parse_hint_file(open(path, encoding="utf-8").read())
     if level not in hints:
-        reply_and_close(f"A(z) {exercise} gyakorlathoz nincs {level}. szintű tipp. Jelezd az oktatónak.")
+        reply_and_close(f"There is no level {level} hint for exercise {exercise}. Please inform the instructor.")
         return 1
     reply_and_close(render_hint_comment(exercise, level, hints[level]))
     return 0

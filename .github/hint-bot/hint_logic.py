@@ -10,10 +10,10 @@ def parse_request(title):
     """'hint ex01 2' -> ('ex01', 2). Raises ValueError for anything else."""
     m = TITLE_RE.match(title or "")
     if not m:
-        raise ValueError("A cím formátuma: 'hint exNN L' (pl. 'hint ex01 2')")
+        raise ValueError("The title format is 'hint exNN L' (for example 'hint ex01 2')")
     level = int(m.group(2))
     if level not in LEVELS:
-        raise ValueError("A szint 1, 2 vagy 3 lehet")
+        raise ValueError("The level must be 1, 2, or 3")
     return m.group(1).lower(), level
 
 
@@ -57,15 +57,15 @@ def parse_hint_file(text):
 
 def render_hint_comment(exercise, level, hint_text):
     return (
-        f"**Tipp: {exercise}, {level}. szint**\n\n"
+        f"**Hint: {exercise}, level {level}**\n\n"
         f"{hint_text}\n\n"
-        "Ha ez nem elég, nyiss új issue-t a következő szinttel (például `hint "
+        "If this is not enough, open a new issue for the next level (for example `hint "
         f"{exercise} {min(level + 1, max(LEVELS))}`)."
     )
 
 
 def render_refusal_comment(exercise, requested, allowed):
     return (
-        f"Ezt a szintet ({requested}) még nem kérheted. Előbb a {allowed}. szintet kell kérned "
-        f"az {exercise} gyakorlathoz. Nyiss új issue-t `hint {exercise} {allowed}` címmel."
+        f"You cannot request level {requested} yet. Request level {allowed} for exercise "
+        f"{exercise} first. Open a new issue titled `hint {exercise} {allowed}`."
     )
