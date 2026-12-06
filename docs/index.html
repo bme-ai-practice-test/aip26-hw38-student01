@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Practice, HW38: Auto-graded exercise bank for classical ML</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; }
+code { background: #f3f3f3; padding: .1rem .3rem; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { body { background: #121212; color: #eee; } code { background: #222; } th, td { border-color: #333; } a { color: #8ab4f8; } }
+</style></head><body>
+<h1>Auto-graded exercise bank for classical ML</h1>
+<p><strong>AI in Practice, BME MSc 2026, homework #38.</strong> Deadline: 7 December 2026.</p>
+
+<h2>What this is</h2>
+<p>A set of 30 scikit-learn exercises in one Jupyter notebook. Each exercise asks for one function.
+A hidden test suite decides whether it is correct. Students get staged hints through GitHub issues.</p>
+
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/bme-ai-practice-test/aip26-hw38-student01">Repository</a></li>
+<li><a href="https://github.com/bme-ai-practice-test/aip26-hw38-student01/blob/main/hw38_exercise_bank.ipynb">The notebook (start here)</a></li>
+<li><a href="https://github.com/bme-ai-practice-test/aip26-hw38-student01/blob/main/README.md">README</a></li>
+</ul>
+
+<h2>Data</h2>
+<p>The assignment lists <a href="https://www.openml.org">OpenML</a> as the data source. The exercises
+use OpenML datasets, loaded from a snapshot taken once, so every grading run sees identical data.
+The datasets are the Wisconsin breast cancer diagnostic data (WDBC) and the wine recognition data.</p>
+
+<h2>How to get a hint</h2>
+<p>Open a new issue in the repository with the title <code>hint exNN L</code>, for example
+<code>hint ex01 1</code>. The level <code>L</code> is 1, 2, or 3, and levels must be requested in order.
+The bot replies with the hint and closes the issue. Only repository members and collaborators get replies.</p>
+
+<h2>Exercises</h2>
+<table><thead><tr><th>ID</th><th>Exercise</th></tr></thead><tbody>
+<tr><td>ex01</td><td>Median imputation without leakage</td></tr>
+<tr><td>ex02</td><td>One-hot encoding with unseen categories</td></tr>
+<tr><td>ex03</td><td>Scaling without leakage</td></tr>
+<tr><td>ex04</td><td>A ColumnTransformer preprocessor</td></tr>
+<tr><td>ex05</td><td>Log-transforming features inside a pipeline</td></tr>
+<tr><td>ex06</td><td>Polynomial features in a pipeline</td></tr>
+<tr><td>ex07</td><td>Hyperparameter search with GridSearchCV</td></tr>
+<tr><td>ex08</td><td>Randomized hyperparameter search</td></tr>
+<tr><td>ex09</td><td>Stratified folds for an imbalanced target</td></tr>
+<tr><td>ex10</td><td>Nested cross-validation</td></tr>
+<tr><td>ex11</td><td>Choosing C with a validation curve</td></tr>
+<tr><td>ex12</td><td>Choosing k for k-nearest neighbours</td></tr>
+<tr><td>ex13</td><td>Precision, recall and F1 from scratch</td></tr>
+<tr><td>ex14</td><td>ROC-AUC from scratch</td></tr>
+<tr><td>ex15</td><td>Multi-class confusion matrix from scratch</td></tr>
+<tr><td>ex16</td><td>Class weights for an imbalanced problem</td></tr>
+<tr><td>ex17</td><td>Brier score and expected calibration error</td></tr>
+<tr><td>ex18</td><td>Choosing a decision threshold for F1</td></tr>
+<tr><td>ex19</td><td>Pipeline basics</td></tr>
+<tr><td>ex20</td><td>Feature selection without leakage</td></tr>
+<tr><td>ex21</td><td>A custom transformer that clips outliers</td></tr>
+<tr><td>ex22</td><td>Several metrics in one cross-validation run</td></tr>
+<tr><td>ex23</td><td>Learning curve summary</td></tr>
+<tr><td>ex24</td><td>Which feature matters? Permutation importance</td></tr>
+<tr><td>ex25</td><td>Regression metrics from scratch</td></tr>
+<tr><td>ex26</td><td>Time-ordered splits</td></tr>
+<tr><td>ex27</td><td>One-vs-rest for multi-class classification</td></tr>
+<tr><td>ex28</td><td>Calibrating probabilities</td></tr>
+<tr><td>ex29</td><td>Bootstrap confidence interval for a mean</td></tr>
+<tr><td>ex30</td><td>Group-aware splits</td></tr>
+</tbody></table>
+
+<h2>Grading</h2>
+<p>Your notebook is run against hidden tests. Each exercise is reported as <em>pass</em>, <em>fail</em>,
+<em>invalid</em> (syntax error or no solution cells), or <em>timeout</em>. Only the cells tagged
+<code>solution-exNN</code> are graded.</p>
+
+<p><a href="https://bme-ai-practice-test.github.io/aip26-hw38-student01/">https://bme-ai-practice-test.github.io/aip26-hw38-student01/</a></p>
+</body></html>
