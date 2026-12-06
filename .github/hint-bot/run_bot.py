@@ -23,9 +23,18 @@ def _call(method, url, token, payload=None):
         return json.loads(r.read().decode() or "null")
 
 
+MEMBER_ROLES = {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
 def previous_hint_requests(repo, token, current_number):
-    issues = _call("GET", f"{API}/repos/{repo}/issues?labels=hint-request&state=all&per_page=100", token)
-    return [i for i in issues if "pull_request" not in i and i["number"] != current_number]
+    """Earlier hint requests in this repo, counted by TITLE (labels are not reliable: some issues
+    are opened without the template). Only issues from owner/members/collaborators count, so
+    strangers cannot push someone's progress forward."""
+    issues = _call("GET", f"{API}/repos/{repo}/issues?state=all&per_page=100", token)
+    return [i for i in issues
+            if "pull_request" not in i
+            and i["number"] != current_number
+            and i.get("author_association") in MEMBER_ROLES]
 
 
 def main():
