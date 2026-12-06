@@ -1,0 +1,16 @@
+# Copied into every student repo (Classroom template). Forwards hint issues to the teacher's bot.
+name: hints
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  hint:
+    # Public repo: answer only the student (owner/collaborator), not strangers who open issues.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'hint-request') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    uses: bme-ai-practice-test/exercise-bank-teacher/.github/workflows/hint-reusable.yml@main
+    secrets:
+      TESTS_TOKEN: ${{ secrets.TESTS_TOKEN }}
