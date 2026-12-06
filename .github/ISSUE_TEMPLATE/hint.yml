@@ -1,17 +1,17 @@
 name: Hint request
-description: "Kérj tippet egy gyakorlathoz (fokozatosan: 1, majd 2, majd 3)"
+description: "Request a hint for an exercise (in order: level 1, then 2, then 3)"
 title: "hint exNN L"
 labels: ["hint-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        A cím legyen `hint exNN L` alakú, például `hint ex01 1`.
-        Mindig csak a következő szintet kérheted: előbb az 1., aztán a 2., végül a 3. szint.
+        The title must be `hint exNN L`, for example `hint ex01 1`.
+        Always request the next level only: level 1 first, then 2, then 3.
   - type: textarea
     id: where
     attributes:
-      label: Hol akadtál el?
-      description: Egy-két mondat arról, mit próbáltál és mi nem működött.
+      label: Where did you get stuck?
+      description: One or two sentences on what you tried and what did not work.
     validations:
       required: false
