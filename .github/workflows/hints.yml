@@ -1,14 +1,14 @@
 name: hints
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened]
 permissions:
   issues: write
 jobs:
   hint:
-    if: >-
-      contains(github.event.issue.labels.*.name, 'hint-request') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    # Only repo owner/members/collaborators get answers (the repo is public).
+    # Whether the issue is a hint request is decided by its title in run_bot.py.
+    if: contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
     steps:
       - name: Check out this repo (bot code)

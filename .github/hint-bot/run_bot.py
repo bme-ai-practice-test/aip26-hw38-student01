@@ -39,6 +39,10 @@ def main():
         _call("POST", f"{API}/repos/{repo}/issues/{number}/comments", token, {"body": body})
         _call("PATCH", f"{API}/repos/{repo}/issues/{number}", token, {"state": "closed"})
 
+    # Not a hint request at all (any other issue in the repo): stay silent.
+    if not title.strip().lower().startswith("hint"):
+        return 0
+
     try:
         exercise, level = parse_request(title)
     except ValueError as e:
